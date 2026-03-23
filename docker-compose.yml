@@ -1,0 +1,16 @@
+services:
+  telco_gnn:
+    build: .
+    ports:
+      - "8888:8888"
+    volumes:
+      # Mount notebooks so edits persist on the host
+      - ./notebooks:/home/jovyan/telco_gnn/notebooks
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - GRANT_SUDO=yes
+    command: >
+      start-notebook.sh
+      --NotebookApp.token=''
+      --NotebookApp.password=''
+      --notebook-dir=/home/jovyan/telco_gnn
